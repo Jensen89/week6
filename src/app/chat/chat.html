@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">Live Chat</h4>
+        </div>
+        <div class="card-body">
+          <!-- Chat Messages Display -->
+          <div class="chat-messages mb-3" style="height: 400px; overflow-y: auto; border: 1px solid #dee2e6; padding: 15px; border-radius: 5px;">
+            <ul class="list-unstyled">
+              <li *ngFor="let msg of messages" class="mb-2">
+                <div class="alert alert-info mb-1" role="alert">
+                  {{ msg }}
+                </div>
+              </li>
+            </ul>
+            <div *ngIf="messages.length === 0" class="text-muted text-center">
+              No messages yet. Start the conversation!
+            </div>
+          </div>
+
+          <!-- Message Input Form -->
+          <form (ngSubmit)="sendMessage()" class="d-flex">
+            <input 
+              type="text" 
+              [(ngModel)]="message" 
+              name="message"
+              class="form-control me-2" 
+              placeholder="Type your message..." 
+              required>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
